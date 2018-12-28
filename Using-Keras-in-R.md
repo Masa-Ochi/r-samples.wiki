@@ -10,3 +10,7 @@
 * library(reticulate)
 * library(tensorflow)
 * install_keras(method = "conda", conda = "auto", tensorflow = "default")
+
+
+# References
+* https://www.paloaltoinsight.com/blog/2018/7/10/rkeras
