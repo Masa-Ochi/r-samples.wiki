@@ -66,6 +66,7 @@
 # Basic functions
 * `seq(1, 10, length.out = 5)`
 * `filter(mpg, year==1999 & cyl==4)`
+* `View(nycflights13:: flights)`
 
 
 # Tips
