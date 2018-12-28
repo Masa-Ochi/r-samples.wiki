@@ -6,16 +6,16 @@
 
 # Visualization
 ### Template
-```
-ggplot(data = <DATA>) + 
-  <GEOM_FUNCTION>( 
-    mapping = aes(<MAPPINGS>), 
-    stat = <STAT>, 
-    position = <POSITION> 
-  ) + 
-  <COORDINATE_FUNCTION> + 
-  <FACET_FUNCTION>
-```
+> ```
+> ggplot(data = <DATA>) + 
+>   <GEOM_FUNCTION>( 
+>     mapping = aes(<MAPPINGS>), 
+>     stat = <STAT>, 
+>     position = <POSITION> 
+>   ) + 
+>   <COORDINATE_FUNCTION> + 
+>   <FACET_FUNCTION>
+> ```
 
 ### Plot
 * `ggplot( data = < DATA >) + < GEOM_FUNCTION >( mapping = aes( < MAPPINGS >))`
@@ -48,14 +48,31 @@ ggplot(data = <DATA>) +
 ### Coord flip
 * `ggplot( data = mpg, mapping = aes( x = class, y = hwy)) + geom_boxplot()`
 * `ggplot( data = mpg, mapping = aes( x = class, y = hwy)) + geom_boxplot() + coord_flip()`
-```
-bar <- ggplot( data = diamonds) + geom_bar( mapping = aes( x = cut, fill = cut), show.legend = FALSE, width = 1 ) + theme( aspect.ratio = 1) + labs( x = NULL, y = NULL) 
-bar + coord_flip() 
-bar + coord_polar()
-```
+> ```
+> bar <- ggplot( data = diamonds) + geom_bar( mapping = aes( x = cut, fill = cut), show.legend = FALSE, width = 1 ) + theme( aspect.ratio = 1) + labs( x = NULL, y = NULL) 
+> bar + coord_flip() 
+> bar + coord_polar()
+> ```
+
+# Data transformation
+### Setup
+> ```
+> library(nycflights13)
+> library(tidyverse)
+> ```
+
 
 
 # Basic functions
 * `seq(1, 10, length.out = 5)`
 * `filter(mpg, year==1999 & cyl==4)`
 
+
+# Tips
+### To see shortcuts
+> Alt-Shift-K
+### To check R version
+> ```
+> install.packages("rversions")
+> sessionInfo()
+> ```
