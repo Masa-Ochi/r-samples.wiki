@@ -60,6 +60,21 @@
 > library(nycflights13)
 > library(tidyverse)
 > ```
+### Types
+> * `int` stands for integers. 
+> * `dbl` stands for doubles, or real numbers. 
+> * `chr` stands for character vectors, or strings. 
+> * `dttm` stands for date-times (a date + a time).
+> * `lgl` stands for logical, vectors that contain only TRUE or FALSE. 
+> * `fctr` stands for factors, which R uses to represent categorical variables with fixed possible values. 
+> * `date` stands for dates.
+
+### Data manipulator
+> * `filter()` Pick observations by their values. 
+> * `arrange()` Reorder the rows.
+> * `select()` Pick variables by their names. 
+> * `mutate()` Create new variables with functions of existing variables. 
+> * `summarize()` Collapse many values down to a single summary.
 
 
 
