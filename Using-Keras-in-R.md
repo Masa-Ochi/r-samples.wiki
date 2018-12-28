@@ -6,10 +6,12 @@
 * keras `install.packages('keras')`
 
 ## Install keras module
-* library(keras)
-* library(reticulate)
-* library(tensorflow)
-* install_keras(method = "conda", conda = "auto", tensorflow = "default")
+```
+library(keras)
+library(reticulate)
+library(tensorflow)
+install_keras(method = "conda", conda = "auto", tensorflow = "default")
+```
 
 
 # References
