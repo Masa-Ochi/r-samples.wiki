@@ -87,8 +87,19 @@
 # Tips
 ### To see shortcuts
 > Alt-Shift-K
+
 ### To check R version
 > ```
 > install.packages("rversions")
 > sessionInfo()
 > ```
+
+### "==" is different from "near()"
+> ```
+> sqrt(2) ^ 2 == 2
+> [1]False
+> near(sqrt(2) ^ 2, 2)
+> [1]True
+> ```
+> Computers use finite precision arithmetic (they obviously can’t store an infinite number of digits!) 
+> so remember that every number you see is an approximation. Instead of relying on = =, use near():
