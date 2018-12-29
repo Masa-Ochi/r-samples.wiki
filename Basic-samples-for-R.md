@@ -76,11 +76,21 @@
 >
 >   * **`filter()` only includes rows where the condition is TRUE; it excludes both FALSE and NA values. If you want to preserve missing values, ask for them explicitly**
 
-
 > * `arrange()` Reorder the rows.
+>   * `arrange( flights, year, month, desc(day))`
+
 > * `select()` Pick variables by their names. 
+>   * `select(flights, year, day, everything())`
+>   * `starts_with("abc")`
+>   * `ends_with("xyz")`
+>   * `contains("ijk")`
+>   * `matches("(.)\\1")`
+
 > * `mutate()` Create new variables with functions of existing variables. 
+> * `transmute()` Create new variables and keep only them. 
+>   * `transmute(flights, dep_time, hour = dep_time %/% 100, minute = dep_time %% 100)`
 > * `summarize()` Collapse many values down to a single summary.
+>   * `summarize(flights, delay = mean(dep_delay, na.rm = TRUE))`
 
 
 
@@ -89,6 +99,7 @@
 * `filter(mpg, year==1999 & cyl==4)`
 * `View(nycflights13:: flights)`
 * `tibble(x = c(1, NA, 3))`
+* `cumsum(1:10)` 
 
 
 # Tips
@@ -118,4 +129,6 @@
 > NA = = NA
 > [1] NA
 > ```
+
+### Missing values are always sorted at the end
 
