@@ -71,6 +71,12 @@
 
 ### Data manipulator
 > * `filter()` Pick observations by their values. 
+>   * `filter( flights, month %in% c( 11, 12))`
+>   * `filter( flights, !( arr_delay > 120 | dep_delay > 120))`
+>
+>   * **`filter()` only includes rows where the condition is TRUE; it excludes both FALSE and NA values. If you want to preserve missing values, ask for them explicitly**
+
+
 > * `arrange()` Reorder the rows.
 > * `select()` Pick variables by their names. 
 > * `mutate()` Create new variables with functions of existing variables. 
@@ -82,6 +88,7 @@
 * `seq(1, 10, length.out = 5)`
 * `filter(mpg, year==1999 & cyl==4)`
 * `View(nycflights13:: flights)`
+* `tibble(x = c(1, NA, 3))`
 
 
 # Tips
@@ -103,3 +110,12 @@
 > ```
 > Computers use finite precision arithmetic (they obviously can’t store an infinite number of digits!) 
 > so remember that every number you see is an approximation. Instead of relying on = =, use near():
+
+### Any operation involving NA returns NA.
+> ```
+> NA + 10
+> [1] NA
+> NA = = NA
+> [1] NA
+> ```
+
