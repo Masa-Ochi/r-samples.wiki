@@ -45,6 +45,9 @@
 * `ggplot( data = diamonds) + geom_bar( mapping = aes( x = cut, fill = clarity), position = "fill" )`
 * `ggplot( data = mpg) + geom_point( mapping = aes( x = displ, y = hwy), position = "jitter" )`
 
+### Freqpoly
+* `ggplot(data=diamonds) + geom_freqpoly(mapping = aes( x = carat, color = cut), binwidth = 0.1)`
+
 ### Coord flip
 * `ggplot( data = mpg, mapping = aes( x = class, y = hwy)) + geom_boxplot()`
 * `ggplot( data = mpg, mapping = aes( x = class, y = hwy)) + geom_boxplot() + coord_flip()`
@@ -100,6 +103,8 @@
 * `View(nycflights13:: flights)`
 * `tibble(x = c(1, NA, 3))`
 * `cumsum(1:10)` 
+* `median(x)` Value where 50% of x is above it, and 50% is below it.
+* `quantile( x, 0.25)`
 
 
 # Tips
@@ -132,3 +137,37 @@
 
 ### Missing values are always sorted at the end
 
+# Sample codes
+
+```
+delays <- flights %>% 
+  group_by( dest) %>% 
+  summarize( 
+    count = n(), 
+    dist = mean( distance, na.rm = TRUE), 
+    delay = mean( arr_delay, na.rm = TRUE) 
+  ) %>% 
+  filter( count > 20, dest != "HNL")
+```
+```
+daily <- group_by( flights, year, month, day)
+(per_day   <- summarize( daily, flights = n()))
+(per_month <- summarize( per_day, flights = sum( flights)))
+(per_year  <- summarize( per_month, flights = sum( flights)))
+```
+```
+flights_sml %>% 
+  group_by( year, month, day) %>% 
+  filter( rank( desc( arr_delay)) < 10)
+```
+```
+popular_dests %>% 
+  filter( arr_delay > 0) %>% 
+  mutate( prop_delay = arr_delay / sum( arr_delay)) %>% 
+  select( year:day, dest, arr_delay, prop_delay)
+```
+```
+ggplot( diamonds) + 
+  geom_histogram( mapping = aes( x = y), binwidth = 0.5) + 
+  coord_cartesian( ylim = c( 0, 50))
+```
