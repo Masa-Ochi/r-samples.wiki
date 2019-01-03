@@ -57,6 +57,25 @@
 > bar + coord_polar()
 > ```
 
+### Box plot
+> ```
+> ggplot( data = mpg) + 
+>   geom_boxplot( mapping = aes(
+>     x = reorder(class, hwy, FUN = median), 
+>     y = hwy 
+>   )
+> )
+> ```
+
+### Tile
+> ```
+> diamonds %>% 
+>   count( color, cut) %>% 
+>   ggplot( mapping = aes( x = color, y = cut)) + 
+>     geom_tile( mapping = aes( fill = n))
+> ```
+
+
 # Data transformation
 ### Setup
 > ```
@@ -95,6 +114,76 @@
 > * `summarize()` Collapse many values down to a single summary.
 >   * `summarize(flights, delay = mean(dep_delay, na.rm = TRUE))`
 
+# dplyr
+## Parse a vector
+  > **readr** uses UTF-8 everywhere:
+* `readr()`
+* `parse_integer()`
+* `parse_double(" 1,23", locale = locale( decimal_mark = ","))`
+* `parse_number( "123.456.789", locale = locale( grouping_mark = ".") )`
+  > It ignores non-numeric characters before and after the number.
+* `parse_logical()`
+* `parse_datetime()` `parse_date()` `parse_time()`
+  > `parse_date("01/02/15", "%m/%d/%y")
+* `parse_character( x2, locale = locale( encoding = "Shift-JIS"))
+  > `guess_encoding( charToRaw( x1))` Helping you figure out encoding. (Input accepts file or raw vector)
+* `parse_factor()`
+* `problems(x)` 
+* `stop_for_problems(x)`
+* `read_csv()`
+  > `challenge <- read_csv(readr_example("challenge.csv"))`
+  > ```
+  > challenge <- read_csv( 
+  >   readr_example("challenge.csv"), 
+  >   col_types = cols( 
+  >     x = col_double(), 
+  >     y = col_character() 
+  >   ) 
+  > )
+  > ```
+  > ```
+  > challenge2 <- read_csv(readr_example("challenge.csv"), 
+  >   col_types = cols(.default = col_character()) 
+  > )
+  > ```
+
+## Writing a File
+* CSV
+** `write_csv(challenge, "challenge.csv")`
+* Excel
+** `write_write_excel_csv(challenge, "challenge.csv")`
+* RDS
+** `write_rds(challenge, "challenge.rds")`
+** `read_rds("challenge.rds")`
+
+## Modify data layout
+* Gathering
+** `gather( '1999', '2000', key = "year", value = "cases")`
+* Spreading
+** `spread(table2, key = type, value = count)`
+
+
+
+
+* `guess_parser()`
+  > ```
+  > guess_parser("2010-10-01") 
+  > #>[1] "date"
+  > ```
+  > ```
+  > str(parse_guess(" 2010-10-10"))
+  > #>Date[1:1], format: "2010-10-10"
+  > ```
+  > The heuristic tries each of the following types, stopping when it finds a match: 
+  > * **_logical_** Contains only “F”, “T”, “FALSE”, or “TRUE”. 
+  > * **_integer_** Contains only numeric characters (and -). 
+  > * **_double_** Contains only valid doubles (including numbers like 4.5e-5). 
+  > * **_number_** Contains valid doubles with the grouping mark inside. 
+  > * **_time_** Matches the default time_format. 
+  > * **_date_** Matches the default date_format. 
+  > * **_date-time_** Any ISO8601 date. 
+  >
+  > If none of these rules apply, then the column will stay as a vector of strings.
 
 
 # Basic functions
@@ -105,6 +194,7 @@
 * `cumsum(1:10)` 
 * `median(x)` Value where 50% of x is above it, and 50% is below it.
 * `quantile( x, 0.25)`
+* `class(as.data.frame( tb))`
 
 
 # Tips
@@ -170,4 +260,8 @@ popular_dests %>%
 ggplot( diamonds) + 
   geom_histogram( mapping = aes( x = y), binwidth = 0.5) + 
   coord_cartesian( ylim = c( 0, 50))
+```
+```
+diamonds2 <- diamonds %>% 
+  mutate( y = ifelse( y < 3 | y > 20, NA, y))
 ```
