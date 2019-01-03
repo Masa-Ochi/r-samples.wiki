@@ -161,9 +161,20 @@
 ** `gather( '1999', '2000', key = "year", value = "cases")`
 * Spreading
 ** `spread(table2, key = type, value = count)`
-
-
-
+* Separate
+** `table3 %>% separate(rate, into = c("cases", "population"), sep = "/", convert = TRUE)`
+  > By default, separate() will split values wherever it sees a non-alphanumeric character.
+  > It leaves the type of the column as is.
+** `table3 %>% separate( year, into = c(" century", "year"), sep = 2)`
+  > It will interpret the integers as positions to split at.
+* Unite
+** `table5 %>% unite(new, century, year)`
+  > The default will place an underscore (_) between the values from different columns.
+** `table5 %>% unite(new, century, year, sep = "")`
+* Complete
+** `stocks %>% complete(year, qtr)`
+  > `complete()` takes a set of columns, and finds all unique combinations. 
+  > It then ensures the original dataset contains all those values, filling in explicit **NAs** where necessary.
 
 * `guess_parser()`
   > ```
