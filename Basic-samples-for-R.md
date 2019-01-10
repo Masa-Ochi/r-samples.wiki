@@ -609,3 +609,10 @@ flights_dt %>%
   ggplot( aes( dep_time)) + 
     geom_freqpoly( binwidth = 600) # 600 s = 10 minutes
 ```
+>plot bar chart with date x axis
+```
+loss_tibble %>% 
+  ggplot + 
+    geom_bar( mapping = aes(x = date, y = value), stat = "identity") + 
+    scale_x_date(date_breaks = "1 month", date_labels =  "%b %Y") 
+```
