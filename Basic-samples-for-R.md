@@ -434,6 +434,11 @@ x4b - x4
 ### To see shortcuts
 > Alt-Shift-K
 
+### Show records including N/A
+> ```
+> ts[!complete.cases(ts),]
+> ```
+
 ### To check R version
 > ```
 > install.packages("rversions")
